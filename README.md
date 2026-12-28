@@ -11,14 +11,32 @@
   <a href="LICENSE">MIT</a>
 </p>
 
-Ask Claude to fix a rounding bug and it can spend more tokens explaining the project than changing it. `/lean-build` asks Claude to find the relevant code, change the smallest useful part, check the result and give you a short handoff.
+A customer clicks **Pay**. The payment goes through, but the server times out before it saves the order. When the customer tries again, they get charged twice.
+
+`/lean-build` asks Claude to trace the failure across the codebase, change only what the fix requires, and test the cases that could break it.
+
+```text
+/lean-build Make checkout safe to retry across the API, database,
+and payment provider. Keep existing clients working.
+
+Use one idempotency key per checkout attempt. If two requests arrive
+at once, create one order and charge once. If the provider accepts
+payment but our server crashes before saving the result, recover the
+original payment on retry. Reject a reused key if the cart has changed.
+
+Add a backward-compatible migration and integration tests for concurrent
+requests, crash recovery, and conflicting carts. Run the checkout suite
+and flag any provider behavior you couldn't verify.
+```
+
+**For a smaller fix**, a couple of lines are enough.
 
 ```text
 /lean-build Prices like $1.15 save as $1.14. Fix rounding for prices, tax
 and discounts. Add regression tests for each.
 ```
 
-On a six-task order project, the skill used **35% fewer output tokens** and reduced **estimated cost by 26%**. Both versions passed all six task checks.
+In a separate six-task order benchmark, the skill used **35% fewer output tokens** and reduced **estimated cost by 26%**. Both versions passed all six task checks.
 
 ## Install
 
