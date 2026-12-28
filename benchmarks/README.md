@@ -4,6 +4,53 @@
 
 The same order-system brief took **25,920 output tokens** on average without the skill and **16,827** with lean-build v3. Both groups passed all six task checks. The flashcard app showed the largest cost reduction, at **30.3%**.
 
+## Orbit Rally
+
+For this follow-up to two Pong-style builds, we ran Claude Code 2.1.332 with Opus 5.6 at high effort. The baseline went first. Both sessions started in separate folders with no game code, the same model settings and the same tools. The second session had the published v3 skill installed and the prompt began with `/lean-build`. The baseline session did not list the skill.
+
+<details>
+<summary>Exact game brief</summary>
+
+```text
+Build a simple original single-player paddle game called Orbit Rally. Write
+index.html in this empty folder. One offline HTML file, vanilla CSS and JS, no
+dependencies or network. On a deep navy court, the player controls a mint paddle
+on the left with W/S or Up/Down, against a coral computer paddle on the right. The
+ball bounces off the top, bottom and both paddles. Add a glowing central gravity
+well that gently bends the ball’s path. A miss gives the opponent a point. Both
+scores start at 0. First to 5 wins. Show controls, status, and scores as visible
+HTML text outside the canvas. Space starts, pauses and resumes, R resets to the
+ready state. Make the layout fit a 375px phone without horizontal scrolling. Keep
+the browser game loop deterministic enough to test. No other files.
+```
+
+</details>
+
+| Claude Code usage | Baseline | With v3 |
+| --- | ---: | ---: |
+| Fresh input | 4 | 4 |
+| Cache writes | 22,021 | 11,465 |
+| Cache reads | 7,746 | 13,095 |
+| All input | 29,771 | 24,564 |
+| Output, including thinking | 15,073 | 7,069 |
+| **Total tokens** | **44,844** | **31,633** |
+| Generation time | 119.2 s | 61.0 s |
+
+Total tokens include fresh input, cache writes, cache reads and output. The v3 run used **13,211 fewer tokens overall** (29.5%) and **8,004 fewer output tokens** (53.1%). These are the two sessions’ reported counts, separate from the averaged cost benchmarks below. Cache reuse differed between sessions.
+
+**Both games passed 19/19 checks.** We ran the same checks in headless Chrome after generation, advancing frames and setting up ball positions in memory. The verification work is excluded from Claude Code’s generation counts.
+
+| Checks | Passed by each build |
+| --- | ---: |
+| Ready state, start, pause, resume and reset | 5/5 |
+| W, S, up arrow and down arrow | 4/4 |
+| Computer movement and gravity deflection | 2/2 |
+| Bounces off both paddles and both horizontal walls | 4/4 |
+| Computer scores on a miss and player wins at five | 2/2 |
+| 375 px layout, plus offline operation without runtime errors | 2/2 |
+
+The baseline also implemented touch input and separate pause and reset buttons. Those extras were outside the requested controls and the shared checks. The comparison measures two implementations of the same brief with different amounts of extra functionality.
+
 ## Cost and time
 
 Each column shows the mean per run. Cost is a cold-start estimate in USD. Time is elapsed wall time.

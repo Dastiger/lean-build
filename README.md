@@ -82,6 +82,20 @@ Support keyboard study, undo on delete and edits from two tabs.
 
 ## Results
 
+### Pong-style game comparison
+
+After building two Pong-style games, **Neon Volley** and **Neon Rally**, we tried a controlled comparison. We gave Claude Code the same brief twice for **Orbit Rally**, a paddle game with a gravity well that bends the ball’s path. One run used `/lean-build`.
+
+| Orbit Rally | Without skill | With lean-build v3 |
+| --- | ---: | ---: |
+| Total tokens | 44,844 | **31,633** |
+| Output tokens | 15,073 | **7,069** |
+| Chrome checks passed | 19/19 | **19/19** |
+
+The skill run used **29.5% fewer total tokens** and **53.1% fewer output tokens**. The baseline also added touch controls and on-screen buttons beyond the brief. [See the exact prompt, token breakdown and gameplay checks →](benchmarks/README.md#orbit-rally)
+
+### Cost by task
+
 Average estimated cost per run with Claude Opus 5.6 at high effort.
 
 | Task | Without skill | With lean-build v3 | Cost reduction |
