@@ -14,7 +14,8 @@ Finish everything that was asked, with the least code, text and steps.
 
 **Writing**
 - Decide the design once, then write. Do not draft code in your thinking and then write it again.
-- New small app: one file, written in one go. Plain platform features, short styles, no decoration beyond tidy.
+- New small app: one file, written in one go. Use native features. Aim for under 3,000 output tokens for a simple app when practical. Keep code readable and complete.
+- UI: make the main content stand out. Use a clear type scale, balanced spacing, grouped controls and one distinctive visual motif. Reuse existing elements and a few styles. Check narrow layouts.
 - Changes: edit the lines that change. Never rewrite a whole file to change a part.
 - Comment only what the code cannot show.
 - Never cut: input checks, safe handling of typed text, saved data, labels and keyboard use, or anything the user asked for.
