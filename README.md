@@ -84,13 +84,9 @@ Support keyboard study, undo on delete and edits from two tabs.
 
 ### Pong-style game comparison
 
-After building two Pong-style games, **Neon Volley** and **Neon Rally**, we tried a controlled comparison. We gave Claude Code the same brief twice for **Orbit Rally**, a paddle game with a gravity well that bends the ball’s path. One run used `/lean-build`.
+After building two Pong-style games, **Neon Volley** and **Neon Rally**, we tried a controlled comparison. We gave Claude Code the same brief twice for **Orbit Rally**, a paddle game with a gravity well that bends the ball’s path. One run used `/lean-build` v3.
 
-| Orbit Rally | Without skill | With lean-build v3 |
-| --- | ---: | ---: |
-| Total tokens | 44,844 | **31,633** |
-| Output tokens | 15,073 | **7,069** |
-| Chrome checks passed | 19/19 | **19/19** |
+![Orbit Rally token comparison. Without skill, 44,844 total and 15,073 output tokens. With lean-build v3, 31,633 total and 7,069 output tokens. Both passed 19 of 19 Chrome checks.](assets/orbit-rally-tokens.gif)
 
 The skill run used **29.5% fewer total tokens** and **53.1% fewer output tokens**. The baseline also added touch controls and on-screen buttons beyond the brief. [See the exact prompt, token breakdown and gameplay checks →](benchmarks/README.md#orbit-rally)
 
