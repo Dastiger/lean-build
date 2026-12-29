@@ -36,7 +36,7 @@ and flag any provider behavior you couldn't verify.
 and discounts. Add regression tests for each.
 ```
 
-In a separate six-task order benchmark, the skill used **35% fewer output tokens** and reduced **estimated cost by 26%**. Both versions passed all six task checks.
+In a separate six-task order benchmark, lean-build v3 used **35% fewer output tokens** and reduced **estimated cost by 26%**. Both versions passed all six task checks.
 
 ## Install
 
@@ -62,6 +62,7 @@ Open Claude Code and type `/lean-build` followed by your request. Use lowercase.
 | --- | --- |
 | Reads code | Search for the exact symbol and open the relevant section. |
 | Makes a change | Reuse existing helpers, keep edits local and skip unrelated features. |
+| Builds a UI | Give the main content visual priority, group related controls and check narrow screens. |
 | Handles saved data | Read the latest state before writing, preserve unreadable data and offer undo or confirmation for deletion. |
 | Checks the result | Exercise the risky logic and show failures and totals. |
 | Hands work back | Say what works, how to use it and what remains unchecked in up to three lines. |
@@ -82,15 +83,26 @@ Support keyboard study, undo on delete and edits from two tabs.
 
 ## Results
 
+### Interface builds
+
+We tested the updated skill against Claude Code with skills disabled. Both versions passed the same Chrome checks, including layout checks at desktop and mobile widths.
+
+| Build | Output tokens | Total tokens | Checks per build |
+| --- | ---: | ---: | ---: |
+| Camera landing page | 70.9% fewer | 45.3% fewer | 14/14 |
+| Invoice dashboard | 48.5% fewer | 4.3% more | 18/18 |
+
+Total tokens include input and cache traffic. [Compare the updated skill, v3 and both controls →](benchmarks/README.md#interface-builds)
+
 ### Pong-style game comparison
 
 After building two Pong-style games, **Neon Volley** and **Neon Rally**, we tried a controlled comparison. We gave Claude Code the same brief twice for **Orbit Rally**, a paddle game with a gravity well that bends the ball’s path. One run used `/lean-build` v3.
 
 ![Orbit Rally token comparison. Without skill, 44,844 total and 15,073 output tokens. With lean-build v3, 31,633 total and 7,069 output tokens. Both passed 19 of 19 Chrome checks.](assets/orbit-rally-tokens.gif)
 
-The skill run used **29.5% fewer total tokens** and **53.1% fewer output tokens**. The baseline also added touch controls and on-screen buttons beyond the brief. [See the exact prompt, token breakdown and gameplay checks →](benchmarks/README.md#orbit-rally)
+The v3 run used **29.5% fewer total tokens** and **53.1% fewer output tokens**. The baseline also added touch controls and on-screen buttons beyond the brief. [See the exact prompt, token breakdown and gameplay checks →](benchmarks/README.md#orbit-rally)
 
-### Cost by task
+### Cost by task with v3
 
 Average estimated cost per run with Claude Opus 5.6 at high effort.
 

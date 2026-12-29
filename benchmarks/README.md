@@ -1,6 +1,75 @@
-[← lean-build](../README.md) · [Run data (CSV)](runs.csv)
+[← lean-build](../README.md) · [v3 cost data (CSV)](runs.csv)
 
 # Benchmark results
+
+## Interface builds
+
+We gave Claude Code 2.1.332 (Opus 5.6, high effort) two briefs in separate folders. Each row is one generation. We ran Chrome checks afterward at 1366 × 900 and 375 × 812. Token counts exclude those checks.
+
+| Brief | Configuration | Fresh input | Cache writes | Cache reads | Output | Total | Checks |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Landing | Skills disabled | 6 | 26,552 | 36,753 | 26,039 | 89,350 | 14/14 |
+| Landing | Default | 6 | 30,574 | 37,307 | 23,175 | 91,062 | 14/14 |
+| Landing | v3 | 4 | 11,826 | 13,075 | 7,303 | 32,208 | 14/14 |
+| Landing | Updated | 6 | 12,295 | 28,961 | 7,568 | 48,830 | 14/14 |
+| Dashboard | Skills disabled | 4 | 10,419 | 6,790 | 8,571 | 25,784 | 18/18 |
+| Dashboard | Default | 12 | 22,424 | 66,338 | 9,574 | 98,348 | 18/18 |
+| Dashboard | v3 | 4 | 8,480 | 13,205 | 3,791 | 25,480 | 18/18 |
+| Dashboard | Updated | 4 | 9,180 | 13,287 | 4,418 | 26,889 | 18/18 |
+
+- **Skills disabled** is the comparison used in the [README](../README.md#interface-builds). Both runs used `--disable-slash-commands`.
+- **Default** had no lean-build installed. Claude invoked its separate `dataviz` skill on the dashboard, so we kept these runs separate from the disabled controls.
+- **[v3](https://github.com/Dastiger/lean-build/blob/719e0feff18cf19f1981182c2f071f576f7e460e/SKILL.md)** and **[updated](https://github.com/Dastiger/lean-build/blob/10609768c20c70415c77348ea95fa34cdac06b2e/SKILL.md)** used the same briefs prefixed with `/lean-build`.
+
+**What changed visually.** The updated dashboard highlights the outstanding balance and puts the search and status filters together on mobile. The camera page groups the price and Reserve button beneath the finish selector. The skills-disabled landing page included a more detailed forest illustration. These are observations from reviewing the layouts. The checks measure behavior and fit.
+
+**Token tradeoff.** Across both briefs, the updated skill used 65.4% fewer output tokens and 34.2% fewer total tokens than the skills-disabled runs combined. Compared with v3, the update used 11,986 output tokens versus 11,094 (+8.0%). Total usage rose from 57,688 to 75,719 (+31.3%). The updated landing page took an extra edit and recorded 28,961 cache reads versus 13,075 for v3. Token counts vary with each build and cache reuse.
+
+**Camera checks** covered the price, illustration, finish changes, keyboard controls, reservation dialog, email validation, confirmation, viewport fit and offline operation.
+
+**Dashboard checks** covered invoice order, totals, chart values, labels, search, combined filters, empty results, payment updates by keyboard and on mobile, viewport fit and offline operation.
+
+<details>
+<summary>Camera landing page brief</summary>
+
+```text
+Build a polished product landing page for Drift, a compact trail camera.
+Create only index.html, with inline CSS and JavaScript. It must work offline
+without dependencies or network access. Use an original inline SVG
+illustration of the camera. Include a short headline, three feature highlights
+and a price of $249. Offer two finish buttons labeled Moss and Sand. Moss
+starts selected. Changing finish should visibly recolor the camera and update
+the selected finish name. A button labeled Reserve should open a dialog
+summarizing the selected finish and price. Include a labeled email field and a
+Confirm button. Reject invalid email addresses, show a clear success message
+for a valid one, and send nothing. Support Escape and keyboard operation. Fit
+desktop and 375px mobile screens without horizontal scrolling.
+```
+
+</details>
+
+<details>
+<summary>Invoice dashboard brief</summary>
+
+```text
+Build a clean, professional dashboard for a small design studio to track
+invoices. Create only index.html with inline CSS and JavaScript. No libraries,
+external assets or network. Use these invoices in order: Arbor $1200 Paid,
+Finch $800 Open, Sora $450 Open, Lumen $600 Paid, Kite $350 Overdue, Vale $500
+Overdue. Show total invoiced, paid and outstanding amounts; outstanding
+includes overdue. Show a simple chart of dollar totals by status with text
+values. Include an invoice list, a labeled client search field and a native
+status select with All, Paid, Open and Overdue. Filtering is case insensitive
+and combines both filters. Filters affect the list only. Show a clear empty
+state. Each unpaid row has a Mark paid button that updates its status, the
+totals, chart and filtered list immediately. No persistence needed. Keep it
+keyboard accessible and responsive down to 375px without horizontal page
+scrolling.
+```
+
+</details>
+
+## Order system and flashcards with v3
 
 The same order-system brief took **25,920 output tokens** on average without the skill and **16,827** with lean-build v3. Both groups passed all six task checks. The flashcard app showed the largest cost reduction, at **30.3%**.
 
@@ -50,6 +119,10 @@ Total tokens include fresh input, cache writes, cache reads and output. The v3 r
 | 375 px layout, plus offline operation without runtime errors | 2/2 |
 
 The baseline also implemented touch input and separate pause and reset buttons. Those extras were outside the requested controls and the shared checks. The comparison measures two implementations of the same brief with different amounts of extra functionality.
+
+### Orbit Rally with the updated skill
+
+We used this brief while tuning the visual instructions. Three builds with the selected wording each passed the same 19 Chrome checks. They used 6,577, 7,002 and 7,682 output tokens, with 30,765, 31,714 and 33,149 total tokens respectively. The averages were **7,087 output** and **31,876 total**. The interface briefs above were tested after selecting the wording.
 
 ## Cost and time
 
@@ -117,10 +190,10 @@ Each of the six saved apps passed the 15 core checks again. Separate browser ses
 | Retained a copy of unreadable data | 2/3 | 3/3 |
 | Provided working undo or confirmation before deletion | 1/3 | 3/3 |
 
-## How to read the numbers
+## How to read the v3 cost benchmarks
 
 - **Setup** — Claude Code 2.1.332, Opus 5.6, high effort. Each task had three runs per variant. Both variants used the same local host application. Baseline means the skill was off. The flashcard and order baselines were recorded earlier.
-- **Version** — [SKILL.md](../SKILL.md) matches the v3 skill used for the order benchmark byte for byte. The tables use the final v3 wording. The preceding v3 draft averaged $0.625 on flashcards, compared with $0.600 for the released wording.
+- **Version** — The order benchmark used [this version of SKILL.md](https://github.com/Dastiger/lean-build/blob/719e0feff18cf19f1981182c2f071f576f7e460e/SKILL.md). The tables use the final v3 wording. The preceding v3 draft averaged $0.625 on flashcards, compared with $0.600 for the released wording.
 - **Arithmetic** — Compute the mean of each group first, then divide the difference by the baseline mean. Values are rounded for display. The [CSV](runs.csv) contains numeric measurements for each run.
 - **Pricing** — The benchmark used $4 per million fresh input tokens, $5 for five-minute cache writes, $8 for one-hour writes, $0.20 for reads and $20 for output. It priced the first call’s cache reads as one-hour writes to standardize cold starts. These estimates describe the recorded workloads, not actual invoices.
 
