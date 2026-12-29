@@ -2,6 +2,31 @@
 
 # Benchmark results
 
+## Grandma’s Table
+
+We asked Claude Code to turn four recipes into an offline cookbook with search, photos and a personal note on each recipe card.
+
+```text
+/lean-build Build me a cookbook for my grandma’s recipes. Make it feel like home. Use notes.txt and photos.png.
+```
+
+Both runs used Claude Code 2.1.332 with Opus 5.6 at high effort in separate folders. We supplied identical recipe notes, layout instructions and a sheet of four generated food photos. The control omitted the `/lean-build` prefix and disabled slash commands.
+
+| Claude Code usage | Skills off | With /lean-build |
+| --- | ---: | ---: |
+| Fresh input | 6 | 6 |
+| Cache writes | 17,153 | 14,306 |
+| Cache reads | 15,520 | 24,622 |
+| Output including thinking | 13,783 | 7,056 |
+| **Total tokens** | **46,462** | **45,990** |
+| Chrome checks | 15/15 | 15/15 |
+
+The skill used **6,727 fewer output tokens (48.8%)**. Higher cache reads brought the overall saving to **472 tokens (1.0%)**. The counts cover cookbook generation. They exclude preparing the sample inputs, checking the apps and making the video.
+
+Both versions displayed the four dishes, handled search, empty results and clearing the search, opened all four recipes with ingredients, directions and memories, and closed each with Escape. We also checked desktop and phone widths, offline operation and browser errors.
+
+The [README trailer](../README.md) recreates the chat from the skill run’s file operations, code and reply. The cookbook views are browser captures of the generated app.
+
 ## Interface builds
 
 We gave Claude Code 2.1.332 (Opus 5.6, high effort) two briefs in separate folders. Each row is one generation. We ran Chrome checks afterward at 1366 × 900 and 375 × 812. Token counts exclude those checks.
@@ -177,7 +202,7 @@ The independent suite contains 11 tests across six task groups. Each project als
 
 The v3 projects contained fewer tests on average (17 versus 28.3). Passing the independent suite establishes the checked behavior. It does not establish equal coverage. Ask explicitly for any edge cases or regression tests you want included.
 
-**Rounding regression.** Both focused tests passed on v3 build 1. They exercised typed prices, half-cent rounding, taxes and percentage discounts across 0–20,000 cents. The example in the demo comes from a price of $1.15 that had been stored as $1.14.
+**Rounding regression.** Both focused tests passed on v3 build 1. They exercised typed prices, half-cent rounding, taxes and percentage discounts across 0–20,000 cents. The rounding example in the README comes from a price of $1.15 that had been stored as $1.14.
 
 ### Flashcards · Chrome
 

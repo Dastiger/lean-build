@@ -1,15 +1,43 @@
-<p align="center">
-  <img src="assets/lean-build.gif" width="720" alt="Use /lean-build in Claude Code to fix a rounding bug">
-</p>
-
 <h1 align="center">/lean-build</h1>
-<p align="center"><strong>A Claude Code skill for smaller edits and shorter answers.</strong></p>
+<p align="center"><strong>An open-source Claude Code skill for focused edits and shorter answers.</strong></p>
 <p align="center">
   <a href="#install">Install</a> &nbsp;·&nbsp;
   <a href="SKILL.md">Read the skill</a> &nbsp;·&nbsp;
   <a href="benchmarks/README.md">Benchmarks</a> &nbsp;·&nbsp;
   <a href="LICENSE">MIT</a>
 </p>
+
+<p align="center">
+  <a href="https://github.com/Dastiger/lean-build/raw/refs/heads/main/assets/grandmas-table.mp4">
+    <img src="assets/grandmas-table.webp" width="800" alt="Grandma’s Table. A 36-second replay of Claude Code building a searchable family cookbook with /lean-build, followed by the token comparison.">
+  </a>
+</p>
+<p align="center">
+  <a href="https://github.com/Dastiger/lean-build/raw/refs/heads/main/assets/grandmas-table.mp4">Download the trailer with sound (MP4, 36s)</a> &nbsp;·&nbsp;
+  <a href="benchmarks/README.md#grandmas-table">See the cookbook benchmark</a>
+</p>
+
+We gave Claude Code the same recipe notes and photos twice. With `/lean-build`, it used **48.8% fewer output tokens** (13,783 → 7,056) and **1.0% fewer total tokens**. Both cookbooks passed all 15 browser checks.
+
+## Install
+
+The entire skill lives in [one Markdown file](SKILL.md). It needs no build step, package manager or background service.
+
+**macOS or Linux**
+
+```sh
+git clone --depth 1 https://github.com/Dastiger/lean-build.git "$HOME/.claude/skills/lean-build"
+```
+
+**Windows PowerShell**
+
+```powershell
+git clone --depth 1 https://github.com/Dastiger/lean-build.git "$HOME\.claude\skills\lean-build"
+```
+
+Open Claude Code and type `/lean-build` followed by your request. Use lowercase. For a single project, copy only [SKILL.md](SKILL.md) to `.claude/skills/lean-build/SKILL.md` in the project root. See [Claude Code’s skill guide](https://code.claude.com/docs/en/skills) for installation scopes.
+
+## Examples
 
 A customer clicks **Pay**. The payment goes through, but the server times out before it saves the order. When the customer tries again, they get charged twice.
 
@@ -37,24 +65,6 @@ and discounts. Add regression tests for each.
 ```
 
 In a separate six-task order benchmark, lean-build v3 used **35% fewer output tokens** and reduced **estimated cost by 26%**. Both versions passed all six task checks.
-
-## Install
-
-The entire skill lives in [one Markdown file](SKILL.md). It needs no build step, package manager or background service.
-
-**macOS or Linux**
-
-```sh
-git clone --depth 1 https://github.com/Dastiger/lean-build.git "$HOME/.claude/skills/lean-build"
-```
-
-**Windows PowerShell**
-
-```powershell
-git clone --depth 1 https://github.com/Dastiger/lean-build.git "$HOME\.claude\skills\lean-build"
-```
-
-Open Claude Code and type `/lean-build` followed by your request. Use lowercase. For a single project, copy only [SKILL.md](SKILL.md) to `.claude/skills/lean-build/SKILL.md` in the project root. See [Claude Code’s skill guide](https://code.claude.com/docs/en/skills) for installation scopes.
 
 ## What changes
 
